@@ -689,6 +689,9 @@
                 "harakiri": {
                   "type": "integer"
                 },
+                "httpTimeout": {
+                  "type": "integer"
+                },
                 "maxFd": {
                   "type": "integer"
                 }

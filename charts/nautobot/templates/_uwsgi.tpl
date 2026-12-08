@@ -81,6 +81,11 @@ harakiri = {{ .Values.nautobot.uwsgi.harakiri }}
 ; harakiri = 65
 {{ end -}}
 
+; Timeout of the http/https router for a response from a worker; keep it greater than harakiri
+{{ if gt (int .Values.nautobot.uwsgi.httpTimeout) 0 -}}
+http-timeout = {{ int .Values.nautobot.uwsgi.httpTimeout }}
+{{ end -}}
+
 ; Cap the detected max file descriptor number; uWSGI's http/https router allocates 8 bytes per allowed fd at boot
 {{ if gt (int .Values.nautobot.uwsgi.maxFd) 0 -}}
 max-fd = {{ int .Values.nautobot.uwsgi.maxFd }}

@@ -36,6 +36,7 @@ fixpathinfo
 flocker
 flushdb
 fullname
+gcsfuse
 getenv
 glusterfs
 gmsa
@@ -73,6 +74,7 @@ networktocode
 nginxinc
 nginxmetrics
 nindent
+noexec
 norwoodj
 pathlib
 pgpool

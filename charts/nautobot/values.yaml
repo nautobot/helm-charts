@@ -487,6 +487,8 @@ nautobot:
     bufferSize: 4096
     # -- [[ref]](https://uwsgi-docs.readthedocs.io/en/latest/Options.html#harakiri) Set the harakiri timeout value. If the value is 0 then the timeout is not set.
     harakiri: 0
+    # -- [[ref]](https://uwsgi-docs.readthedocs.io/en/latest/Options.html#http-timeout) Set the timeout of the uWSGI http/https router for a response from a worker. uWSGI default is 60 seconds. If the router times out first, the client gets HTTP 502, so set it greater than `harakiri`. If the value is 0 then the option is not set.
+    httpTimeout: 0
     # -- [[ref]](https://uwsgi-docs.readthedocs.io/en/latest/Options.html#max-fd) Cap the file descriptor limit uWSGI sizes its per-fd structures from. On container runtimes that report an unbounded limit (~2^30) the http/https router otherwise allocates 8+GB at startup and is OOMKilled; 1048576 is a safe production value. If the value is 0 then the option is not set.
     maxFd: 0
 

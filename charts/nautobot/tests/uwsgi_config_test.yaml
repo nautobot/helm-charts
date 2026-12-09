@@ -34,3 +34,23 @@ tests:
       - matchRegex:
           path: "data['uwsgi.ini']"
           pattern: "max-fd = 1048576"
+
+  - it: "Test http-timeout is not set by default"
+    template: "configmap.yaml"
+    documentIndex: 1
+    asserts:
+      - notMatchRegex:
+          path: "data['uwsgi.ini']"
+          pattern: "(?m)^http-timeout"
+
+  - it: "Test http-timeout is rendered when httpTimeout is set"
+    template: "configmap.yaml"
+    set:
+      nautobot:
+        uwsgi:
+          httpTimeout: 80
+    documentIndex: 1
+    asserts:
+      - matchRegex:
+          path: "data['uwsgi.ini']"
+          pattern: "(?m)^http-timeout = 80$"

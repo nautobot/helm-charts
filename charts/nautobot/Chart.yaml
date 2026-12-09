@@ -31,6 +31,8 @@ annotations:
       url: https://raw.githubusercontent.com/nautobot/nautobot/develop/nautobot/docs/media/ss_plugin_chatops.png
   artifacthub.io/changes: |
     - kind: added
+      description: Added nautobot.uwsgi.httpTimeout to set the uWSGI http-timeout option. A router timeout shorter than harakiri returns HTTP 502 for slow requests.
+    - kind: added
       description: Added nautobot.uwsgi.maxFd to limit uWSGI file descriptors, preventing multi-GB startup allocations.
     - kind: added
       description: Added support for end-to-end TLS with the Gateway API.

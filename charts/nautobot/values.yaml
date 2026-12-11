@@ -41,7 +41,7 @@ nautobot:
     # -- Nautobot image name, common to all deployments
     repository: "networktocode/nautobot"
     # -- Nautobot image tag, common to all deployments (note that 2.4 is still supported)
-    tag: "3.0-py3.13"
+    tag: "3.2-py3.13"
     # -- [Kubernetes image pull policy](https://kubernetes.io/docs/concepts/containers/images/), common to all deployments valid values: `Always`, `Never`, or `IfNotPresent`
     pullPolicy: "Always"
     # -- ([]string) List of secret names to be used as image [pull secrets](https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/), common to all deployments
@@ -300,7 +300,7 @@ nautobot:
       # -- NGINX image name
       repository: "nginxinc/nginx-unprivileged"
       # -- NGINX image tag
-      tag: "1.29"
+      tag: "1.31"
       # -- [Kubernetes image pull policy](https://kubernetes.io/docs/concepts/containers/images/), common to all deployments valid values: `Always`, `Never`, or `IfNotPresent`
       pullPolicy: "Always"
       # -- ([]string) List of secret names to be used as image [pull secrets](https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/), common to all deployments
@@ -487,6 +487,8 @@ nautobot:
     bufferSize: 4096
     # -- [[ref]](https://uwsgi-docs.readthedocs.io/en/latest/Options.html#harakiri) Set the harakiri timeout value. If the value is 0 then the timeout is not set.
     harakiri: 0
+    # -- [[ref]](https://uwsgi-docs.readthedocs.io/en/latest/Options.html#http-timeout) Set the timeout of the uWSGI http/https router for a response from a worker. uWSGI default is 60 seconds. If the router times out first, the client gets HTTP 502, so set it greater than `harakiri`. If the value is 0 then the option is not set.
+    httpTimeout: 0
     # -- [[ref]](https://uwsgi-docs.readthedocs.io/en/latest/Options.html#max-fd) Cap the file descriptor limit uWSGI sizes its per-fd structures from. On container runtimes that report an unbounded limit (~2^30) the http/https router otherwise allocates 8+GB at startup and is OOMKilled; 1048576 is a safe production value. If the value is 0 then the option is not set.
     maxFd: 0
 
@@ -1228,6 +1230,8 @@ postgresql:
     # -- [[ref](https://github.com/bitnami/charts/tree/master/bitnami/postgresql#postgresql-parameters)] PostgreSQL user password
     password: ""
   primary:
+    # -- [[ref](https://github.com/bitnami/charts/tree/master/bitnami/postgresql#postgresql-primary-parameters)] PostgreSQL primary resources preset, the chart default `nano` preset is too small for Nautobot migrations
+    resourcesPreset: "small"
     podSecurityContext:
       seccompProfile:
         type: "RuntimeDefault"
@@ -1252,7 +1256,13 @@ redis:
     repository: "bitnamilegacy/redis"
     tag: "7.4.2-debian-12-r9"
     pullPolicy: "Always"
+  # -- [[ref](https://github.com/bitnami/charts/tree/master/bitnami/redis#redis-configuration-parameters)] Common Redis configuration, the chart default loads modules that are not available in the Redis 7 image
+  commonConfiguration: |-
+    appendonly yes
+    save ""
   master:
+    # -- [[ref](https://github.com/bitnami/charts/tree/master/bitnami/redis#redis-master-configuration-parameters)] Redis master resources preset
+    resourcesPreset: "micro"
     containerSecurityContext:
       enabled: true
       allowPrivilegeEscalation: false
@@ -1273,6 +1283,8 @@ redis:
         drop:
           - "ALL"
   replica:
+    # -- [[ref](https://github.com/bitnami/charts/tree/master/bitnami/redis#redis-replicas-configuration-parameters)] Redis replica resources preset
+    resourcesPreset: "micro"
     containerSecurityContext:
       enabled: true
       allowPrivilegeEscalation: false

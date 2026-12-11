@@ -10,14 +10,17 @@ on:  # yamllint disable-line rule:truthy
 jobs:
   update-docs:
     runs-on: "ubuntu-latest"
+    permissions:
+      contents: "write"
     steps:
       - name: "Checkout"
-        uses: "actions/checkout@v6"
+        uses: "actions/checkout@v7"
         with:
-          fetch-depth: 0
+          repository: "${{ github.event.pull_request.head.repo.full_name }}"
+          ref: "${{ github.event.pull_request.head.ref }}"
 
       - name: "Setup Go"
-        uses: "actions/setup-go@v6"
+        uses: "actions/setup-go@v7"
 
       - name: "Install helm-docs"
         run: "go install github.com/norwoodj/helm-docs/cmd/helm-docs@v1.11.0"
@@ -32,16 +35,9 @@ jobs:
         run: |
           helm-docs --chart-to-generate=charts/nautobot --template-files=./docs/configuration/reference.md.gotmpl --output-file=../../docs/configuration/reference.md
 
-      - name: "Check for changes"
-        id: "git-check"
-        run: |
-          git config --global user.email "github-actions@github.com"
-          git config --global user.name "GitHub Actions"
-          git diff --quiet || echo "changed=true" >> $GITHUB_OUTPUT
-
       - name: "Commit changes"
-        if: "steps.git-check.outputs.changed == 'true'"
-        run: |
-          git add .
-          git commit -m "chore: Update docs"
-          git push origin ${{ github.head_ref }}
+        uses: "./.github/actions/commit-generated-files"
+        with:
+          paths: "."
+          commit-message: "chore: Update docs"
+          fix-command: "invoke update-docs"

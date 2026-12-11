@@ -8,10 +8,10 @@ on:  # yamllint disable-line rule:truthy
 
 jobs:
   check-tag:
-    runs-on: "ubuntu-24.04"
+    runs-on: "ubuntu-26.04"
     steps:
       - name: "Checkout"
-        uses: "actions/checkout@v6"
+        uses: "actions/checkout@v7"
         with:
           fetch-depth: 0
 
@@ -30,12 +30,12 @@ jobs:
         run: "poetry run invoke check-release-tag ${{ github.ref_name }}"
 
   release:
-    runs-on: "ubuntu-24.04"
+    runs-on: "ubuntu-26.04"
     needs: "check-tag"
     permissions:
       contents: "write"
     steps:
-      - uses: "actions/checkout@v6"
+      - uses: "actions/checkout@v7"
 
       - name: "Publish Helm charts"
         uses: "stefanprodan/helm-gh-pages@v1.7.0"
@@ -44,13 +44,13 @@ jobs:
           dependencies: "bitnami,https://charts.bitnami.com/bitnami"
 
   publish-oci:
-    runs-on: "ubuntu-24.04"
+    runs-on: "ubuntu-26.04"
     needs: "check-tag"
     permissions:
       contents: "read"
       packages: "write"
     steps:
-      - uses: "actions/checkout@v6"
+      - uses: "actions/checkout@v7"
       - name: "Publish Helm charts to OCI"
         uses: "appany/helm-oci-chart-releaser@v0.5.0"
         with:

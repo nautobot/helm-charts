@@ -6,12 +6,12 @@ authors = ["Network to Code, LLC <info@networktocode.com>"]
 readme = "README.md"
 
 [tool.poetry.dependencies]
-python = "^3.8"
+python = "^3.14"
 invoke = "*"
 # Rendering docs to HTML
 mkdocs = "~1.6.0"
 # Material for MkDocs theme
-mkdocs-material = "9.7.7"
+mkdocs-material = "9.8.2"
 # Render custom markdown for version added/changed/remove notes
 mkdocs-version-annotations = "1.0.0"
 

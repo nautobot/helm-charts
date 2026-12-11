@@ -3,6 +3,18 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 3.2.1 - 2026-12-11
+
+### Added
+
+* [#783](https://github.com/nautobot/helm-charts/pull/783) Added nautobot.uwsgi.httpTimeout to set uWSGI's http-timeout option. A router timeout shorter than harakiri returns HTTP 502 for slow requests.
+
+### Changed
+
+* [#781](https://github.com/nautobot/helm-charts/pull/781) Updated Redis subchart from 18.19.4 to 28.3.16.
+* [#781](https://github.com/nautobot/helm-charts/pull/781) Updated PostgreSQL subchart from 12.12.10 to 18.12.27.
+* [#779](github.com/nautobot/helm-charts/pull/779) Changed remote JSON schemas in values.schema.json to inline, so Helm no longer downloads them from GitHub during validation.
+
 ## 3.2.0 - 2026-10-15
 
 ### Added

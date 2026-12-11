@@ -33,7 +33,7 @@ repos:
           - "docs/"
 
   - repo: "https://github.com/streetsidesoftware/cspell-cli"
-    rev: "v10.4.1"
+    rev: "v10.7.0"
     hooks:
       - id: "cspell"
 
@@ -73,7 +73,7 @@ repos:
   #         - "console,checkov.sarif"
 
   - repo: "https://github.com/norwoodj/helm-docs"
-    rev: "v1.14.2"
+    rev: "v1.15.1"
     hooks:
       - id: "helm-docs"
         args:
@@ -84,7 +84,7 @@ repos:
           - "--template-files=README.md.gotmpl"
 
   - repo: "https://github.com/norwoodj/helm-docs"
-    rev: "v1.14.2"
+    rev: "v1.15.1"
     hooks:
       - id: "helm-docs"
         args:

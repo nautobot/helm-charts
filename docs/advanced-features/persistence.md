@@ -52,6 +52,8 @@ Below is an example that stores static files in a Google Cloud Storage bucket us
 
 ```yaml
 nautobot:
+  podAnnotations:
+    gke-gcsfuse/volumes: "true"  # required by the GCS FUSE CSI driver
   staticFilesVolume:
     csi:
       driver: gcsfuse.csi.storage.gke.io
@@ -60,9 +62,13 @@ nautobot:
         mountOptions: "implicit-dirs,o=noexec"
 ```
 
+Both volumes must be writable by the Nautobot container user: static files are written by `collectstatic` during initialization and media files by file uploads. A read-only static files volume makes the initialization fail, so the Nautobot Pods do not start. A read-only media files volume makes file uploads fail.
+
+If the static files volume is shared between replicas (e.g. a bucket or NFS), set `nautobot.singleInit: true` (see [Init Hook](init-hook.md)). Otherwise the init container of every replica runs `collectstatic` against the same volume at the same time.
+
 The static files volume is used by the Nautobot Pods and the init Job (`nautobot.singleInit`). The media files volume is used by the Nautobot Pods and the Kubernetes Jobs pods.
 
-Nautobot deployments honour per-instance overrides in `nautobots.<name>`. The init Job and the Kubernetes Jobs pods always use the global `nautobot.*` values, the same as for `persistenceStaticFiles` and `persistenceMediaFiles`. Per-instance values are merged over `nautobot.*`, so to switch the volume type for one instance, set the global key to `null` (e.g. `csi: null`).
+Nautobot deployments honour per-instance overrides in `nautobots.<name>`. The init Job and the Kubernetes Jobs pods always use the global `nautobot.*` values, the same as for `persistenceStaticFiles` and `persistenceMediaFiles`. A per-instance `staticFilesVolume` or `mediaFilesVolume` replaces the global value (it is not merged), so one instance can use a different volume type.
 
 !!! note
     The Persistent Volume Claim takes precedence. If `nautobot.persistenceStaticFiles.enabled` or `nautobot.persistenceMediaFiles.enabled` is `true`, the matching `staticFilesVolume` or `mediaFilesVolume` value is ignored.

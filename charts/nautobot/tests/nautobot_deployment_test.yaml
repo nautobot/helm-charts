@@ -485,3 +485,34 @@ tests:
             nfs:
               server: "nfs.example.com"
               path: "/media"
+
+  - it: "Test per-instance custom volumes replace the global volumes."
+    set:
+      nautobot:
+        staticFilesVolume:
+          csi:
+            driver: "gcsfuse.csi.storage.gke.io"
+        mediaFilesVolume:
+          csi:
+            driver: "gcsfuse.csi.storage.gke.io"
+      nautobots:
+        default:
+          staticFilesVolume:
+            emptyDir: {}
+          mediaFilesVolume:
+            nfs:
+              server: "nfs.example.com"
+              path: "/media"
+    asserts:
+      - contains:
+          path: "spec.template.spec.volumes"
+          content:
+            name: "nautobot-static"
+            emptyDir: {}
+      - contains:
+          path: "spec.template.spec.volumes"
+          content:
+            name: "nautobot-media"
+            nfs:
+              server: "nfs.example.com"
+              path: "/media"

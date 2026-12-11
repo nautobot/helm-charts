@@ -397,7 +397,14 @@ in the .Values.Nautobots key which is a dictionary with the same spec as .Values
 {{ define "nautobot.nautobots" }}
 {{- $nautobots := dict }}
 {{- range $nautobotName, $nautobot := .Values.nautobots }}
-{{- $nautobots = mustMergeOverwrite $nautobots (dict $nautobotName (mustMergeOverwrite (deepCopy $.Values.nautobot) $nautobot (dict "component" "nautobot"))) }}
+{{- $merged := mustMergeOverwrite (deepCopy $.Values.nautobot) $nautobot (dict "component" "nautobot") }}
+{{- /* A per-instance volume source replaces the global one, merging would mix volume types */}}
+{{- range $key := list "staticFilesVolume" "mediaFilesVolume" }}
+{{- if and (kindIs "map" $nautobot) (hasKey $nautobot $key) }}
+{{- $_ := set $merged $key (get $nautobot $key) }}
+{{- end }}
+{{- end }}
+{{- $nautobots = mustMergeOverwrite $nautobots (dict $nautobotName $merged) }}
 {{- end }}
 {{- mustToJson $nautobots -}}
 {{- end }}

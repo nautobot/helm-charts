@@ -1,0 +1,74 @@
+# Tests for the PodDisruptionBudgets rendered for the Nautobot and Celery deployments
+---
+suite: "Test PodDisruptionBudget"
+templates:
+  - "pdb.yaml"
+set:
+  nautobot:
+    db:
+      user: "nautobot"
+      password: "nautobotpassword"
+release:
+  name: "test"
+  namespace: "test"
+tests:
+
+  - it: "Test no PodDisruptionBudget is rendered by default"
+    asserts:
+      - hasDocuments:
+          count: 0
+
+  - it: "Test unhealthyPodEvictionPolicy is not set by default"
+    set:
+      nautobot:
+        pdb:
+          create: true
+    asserts:
+      - isKind:
+          of: "PodDisruptionBudget"
+      - equal:
+          path: "spec.minAvailable"
+          value: 1
+      - notExists:
+          path: "spec.unhealthyPodEvictionPolicy"
+
+  - it: "Test unhealthyPodEvictionPolicy is rendered for a Nautobot deployment"
+    set:
+      nautobot:
+        pdb:
+          create: true
+          minAvailable: null
+          maxUnavailable: 1
+          unhealthyPodEvictionPolicy: "AlwaysAllow"
+    asserts:
+      - equal:
+          path: "spec.unhealthyPodEvictionPolicy"
+          value: "AlwaysAllow"
+      - equal:
+          path: "spec.maxUnavailable"
+          value: 1
+      - notExists:
+          path: "spec.minAvailable"
+
+  - it: "Test unhealthyPodEvictionPolicy is rendered for a Celery deployment"
+    set:
+      celery:
+        pdb:
+          create: true
+          unhealthyPodEvictionPolicy: "IfHealthyBudget"
+    documentSelector:
+      path: "metadata.name"
+      value: "test-nautobot-celery-default"
+    asserts:
+      - equal:
+          path: "spec.unhealthyPodEvictionPolicy"
+          value: "IfHealthyBudget"
+
+  - it: "Test an unknown unhealthyPodEvictionPolicy fails values validation"
+    set:
+      nautobot:
+        pdb:
+          create: true
+          unhealthyPodEvictionPolicy: "Sometimes"
+    asserts:
+      - failedTemplate: {}

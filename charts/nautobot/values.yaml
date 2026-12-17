@@ -125,6 +125,7 @@ nautobot:
     create: false
     minAvailable: 1
     # maxUnavailable: 1
+    # unhealthyPodEvictionPolicy: "AlwaysAllow"
 
   # -- (SecurityContext) [[ref](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/#set-the-security-context-for-a-pod)] Nautobot Container Security Context
   # @default -- See values.yaml
@@ -663,6 +664,7 @@ celery:
     create: false
     minAvailable: 1
     # maxUnavailable: 1
+    # unhealthyPodEvictionPolicy: "AlwaysAllow"
 
   # -- (SecurityContext) [[ref](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/#set-the-security-context-for-a-pod)] Nautobot Celery Worker Container Security Context
   # @default -- See values.yaml

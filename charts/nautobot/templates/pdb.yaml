@@ -25,6 +25,9 @@ spec:
   {{- if $deployment.pdb.maxUnavailable }}
   maxUnavailable: {{ $deployment.pdb.maxUnavailable }}
   {{- end }}
+  {{- with $deployment.pdb.unhealthyPodEvictionPolicy }}
+  unhealthyPodEvictionPolicy: {{ . | quote }}
+  {{- end }}
   selector:
     matchLabels:
       app.kubernetes.io/component: {{ $deployment.component }}-{{ $deploymentName }}

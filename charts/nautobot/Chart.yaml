@@ -42,6 +42,8 @@ annotations:
       description: Updated the Kubernetes JSON schemas used for values validation from v1.23.12 to v1.35.10.
     - kind: fixed
       description: Inlined remote JSON schemas in values.schema.json so Helm no longer downloads them from GitHub during validation.
+    - kind: added
+      description: Added pdb.unhealthyPodEvictionPolicy for the Nautobot and Celery PodDisruptionBudgets, so a pod that is not ready can be evicted even when the budget is used up.
 apiVersion: "v2"
 appVersion: "3.3"
 version: "3.2.1"

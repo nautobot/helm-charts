@@ -90,8 +90,8 @@ See [Uninstall](https://docs.nautobot.com/projects/helm-charts/en/stable/operati
 | Repository | Name | Version |
 |------------|------|---------|
 | oci://registry-1.docker.io/bitnamicharts | common | 2.41.0 |
-| oci://registry-1.docker.io/bitnamicharts | postgresql | 18.12.27 |
-| oci://registry-1.docker.io/bitnamicharts | redis | 28.3.16 |
+| oci://registry-1.docker.io/bitnamicharts | postgresql | 18.12.34 |
+| oci://registry-1.docker.io/bitnamicharts | redis | 28.3.20 |
 
 <!-- This section is a duplicate of docs/configuration/reference.md.gotmpl -->
 

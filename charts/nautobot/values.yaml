@@ -299,7 +299,7 @@ nautobot:
       # -- NGINX image registry
       registry: "docker.io"
       # -- NGINX image name
-      repository: "nginxinc/nginx-unprivileged"
+      repository: "nginx/nginx-unprivileged"
       # -- NGINX image tag
       tag: "1.31"
       # -- [Kubernetes image pull policy](https://kubernetes.io/docs/concepts/containers/images/), common to all deployments valid values: `Always`, `Never`, or `IfNotPresent`

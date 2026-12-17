@@ -70,7 +70,6 @@ nautobotpassword
 networkpolicyegressrule
 networkpolicyingressrule
 networktocode
-nginxinc
 nginxmetrics
 nindent
 norwoodj

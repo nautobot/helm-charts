@@ -31,29 +31,21 @@ annotations:
       url: https://raw.githubusercontent.com/nautobot/nautobot/develop/nautobot/docs/media/ss_plugin_chatops.png
   artifacthub.io/changes: |
     - kind: added
-      description: Added nautobot.uwsgi.httpTimeout to set uWSGI's http-timeout option. A router timeout shorter than harakiri returns HTTP 502 for slow requests.
+      description: Added pdb.unhealthyPodEvictionPolicy for the Nautobot and Celery PodDisruptionBudgets, so a pod that is not ready can be evicted even when the budget is used up.
     - kind: changed
-      description: Updated default Nautobot image to 3.3.
-    - kind: changed
-      description: Updated Redis subchart from 18.19.4 to 28.3.16.
-    - kind:changed
-      description: Updated PostgreSQL subchart from 12.12.10 to 18.12.27.
-    - kind: changed
-      description: Updated the Kubernetes JSON schemas used for values validation from v1.23.12 to v1.35.10.
-    - kind: fixed
-      description: Inlined remote JSON schemas in values.schema.json so Helm no longer downloads them from GitHub during validation.
+      description: Updated Nginx image to the new official dockerhub repository.
 apiVersion: "v2"
 appVersion: "3.3"
-version: "3.2.1"
+version: "3.2.2"
 dependencies:
   - condition: "redis.enabled"
     name: "redis"
     repository: "oci://registry-1.docker.io/bitnamicharts"
-    version: "28.3.16"
+    version: "28.3.20"
   - condition: "postgresql.enabled"
     name: "postgresql"
     repository: "oci://registry-1.docker.io/bitnamicharts"
-    version: "18.12.27"
+    version: "18.12.34"
   - name: "common"
     repository: "oci://registry-1.docker.io/bitnamicharts"
     tags:

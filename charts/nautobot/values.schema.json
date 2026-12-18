@@ -244,6 +244,13 @@
             "minAvailable": {
               "type": "integer",
               "minimum": 1
+            },
+            "unhealthyPodEvictionPolicy": {
+              "type": "string",
+              "enum": [
+                "IfHealthyBudget",
+                "AlwaysAllow"
+              ]
             }
           }
         },

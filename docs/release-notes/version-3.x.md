@@ -3,6 +3,16 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 3.2.1 - 2026-12-18
+
+### Added
+
+* [#788](https://github.com/nautobot/helm-charts/pull/788) Added pdb.unhealthyPodEvictionPolicy for the Nautobot and Celery PodDisruptionBudgets, so a pod that is not ready can be evicted even when the budget is used up.
+
+### Changed
+
+* [#790](https://github.com/nautobot/helm-charts/pull/790) Updated Nginx image to the new official dockerhub repository.
+
 ## 3.2.1 - 2026-12-11
 
 ### Added
